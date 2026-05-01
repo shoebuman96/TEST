@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transcription Academy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="login-view" id="loginView">
+      <div class="brand-panel">
+        <div class="brand-mark">TA</div>
+        <p class="eyebrow">Training portal</p>
+        <h1>Transcription Academy</h1>
+        <p class="intro">
+          A demo course app for transcription team members to sign in, answer MCQs, and receive a score.
+        </p>
+      </div>
+
+      <form class="login-card" id="loginForm">
+        <div>
+          <p class="eyebrow">Learner login</p>
+          <h2>Start the course</h2>
+          <p class="muted">For now, enter any username. Later, this can connect to Centific sign-in.</p>
+        </div>
+
+        <label>
+          Username
+          <input id="usernameInput" type="text" placeholder="example: shoeb.khan" required>
+        </label>
+
+        <label>
+          Team
+          <select id="teamInput">
+            <option value="General Transcription">General Transcription</option>
+            <option value="Quality Audit">Quality Audit</option>
+            <option value="Medical Transcription">Medical Transcription</option>
+          </select>
+        </label>
+
+        <button class="primary-button" type="submit">Enter Course</button>
+      </form>
+    </section>
+
+    <section class="course-view hidden" id="courseView">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark small">TA</div>
+          <span>Transcription Academy</span>
+        </div>
+
+        <nav class="nav-list" aria-label="Course navigation">
+          <a class="active" href="#course">Course</a>
+          <a href="#results">Results</a>
+          <a href="#sharepoint">SharePoint Ready</a>
+        </nav>
+
+        <button class="ghost-button" id="logoutButton" type="button">Logout</button>
+      </aside>
+
+      <div class="course-main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Dummy MCQ course</p>
+            <h1>Welcome, <span id="learnerName">learner</span>.</h1>
+          </div>
+          <div class="date-pill" id="todayLabel"></div>
+        </header>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <span>Questions</span>
+            <strong id="questionCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Passing Score</span>
+            <strong>80%</strong>
+          </article>
+          <article class="stat-card">
+            <span>Last Score</span>
+            <strong id="lastScore">--</strong>
+          </article>
+          <article class="stat-card accent">
+            <span>Status</span>
+            <strong id="lastStatus">Not started</strong>
+          </article>
+        </section>
+
+        <section class="content-grid" id="course">
+          <section class="course-card">
+            <div class="section-header">
+              <p class="eyebrow">Course summary</p>
+              <h2>Transcription Quality Basics</h2>
+            </div>
+
+            <div class="lesson-list">
+              <article>
+                <span>01</span>
+                <div>
+                  <h3>Accuracy</h3>
+                  <p>Choose the option that keeps spoken words, punctuation, and speaker meaning correct.</p>
+                </div>
+              </article>
+              <article>
+                <span>02</span>
+                <div>
+                  <h3>Formatting</h3>
+                  <p>Apply clean labels, timestamps, and readable sentence structure.</p>
+                </div>
+              </article>
+              <article>
+                <span>03</span>
+                <div>
+                  <h3>Confidentiality</h3>
+                  <p>Handle customer data carefully and avoid sharing private content.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="sharepoint-note" id="sharepoint">
+              <strong>SharePoint Excel later:</strong>
+              <span>When Power Automate is added, the final score can be sent as a new Excel row.</span>
+            </div>
+          </section>
+
+          <form class="quiz-panel" id="quizForm">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Knowledge check</p>
+                <h2>Answer all questions</h2>
+              </div>
+              <button class="ghost-button" id="resetCourseButton" type="button">Reset</button>
+            </div>
+
+            <div class="question-list" id="questionList"></div>
+            <button class="primary-button" type="submit">Submit Course</button>
+          </form>
+        </section>
+
+        <section class="results-panel" id="results">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Saved locally for demo</p>
+              <h2>Score history</h2>
+            </div>
+            <button class="ghost-button" id="clearResultsButton" type="button">Clear Results</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Username</th>
+                  <th>Team</th>
+                  <th>Score</th>
+                  <th>Percentage</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+          <p class="empty-state hidden" id="emptyResults">No submitted scores yet.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
